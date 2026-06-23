@@ -1,0 +1,142 @@
+{
+  "RSI-2 LONG (SPY)": {
+    "name": "RSI-2 LONG (SPY)",
+    "cagr": "-21.98%",
+    "max_dd": "-94.26%",
+    "sharpe": -3.450743699307917,
+    "monthly_wr": "4.35%",
+    "total_ret": "-94.18%",
+    "prof_months": "6/138",
+    "years": 11.457905544147843
+  },
+  "RSI-2 SHORT (SPY)": {
+    "name": "RSI-2 SHORT (SPY)",
+    "cagr": "-11.84%",
+    "max_dd": "-76.45%",
+    "sharpe": -2.255443002850438,
+    "monthly_wr": "0.00%",
+    "total_ret": "-76.40%",
+    "prof_months": "0/138",
+    "years": 11.457905544147843
+  },
+  "Turnaround Tuesday LONG (SPY)": {
+    "name": "Turnaround Tuesday LONG (SPY)",
+    "cagr": "-14.65%",
+    "max_dd": "-83.72%",
+    "sharpe": -2.107010193747543,
+    "monthly_wr": "2.90%",
+    "total_ret": "-83.72%",
+    "prof_months": "4/138",
+    "years": 11.457905544147843
+  },
+  "Turnaround Tuesday SHORT (SPY)": {
+    "name": "Turnaround Tuesday SHORT (SPY)",
+    "cagr": "-11.13%",
+    "max_dd": "-74.13%",
+    "sharpe": -2.428239909957701,
+    "monthly_wr": "0.00%",
+    "total_ret": "-74.13%",
+    "prof_months": "0/138",
+    "years": 11.457905544147843
+  },
+  "Turn of Month LONG (QQQ)": {
+    "name": "Turn of Month LONG (QQQ)",
+    "cagr": "8.25%",
+    "max_dd": "-15.23%",
+    "sharpe": 0.6468961147465002,
+    "monthly_wr": "59.42%",
+    "total_ret": "147.92%",
+    "prof_months": "82/138",
+    "years": 11.449691991786448
+  },
+  "Turn of Month SHORT (QQQ)": {
+    "name": "Turn of Month SHORT (QQQ)",
+    "cagr": "-9.73%",
+    "max_dd": "-70.56%",
+    "sharpe": -0.6767220708069477,
+    "monthly_wr": "36.23%",
+    "total_ret": "-69.06%",
+    "prof_months": "50/138",
+    "years": 11.457905544147843
+  },
+  "EMA-20 BTC (Long, Vol+DD filter)": {
+    "name": "EMA-20 BTC (Long, Vol+DD filter)",
+    "cagr": "71.00%",
+    "max_dd": "-45.51%",
+    "sharpe": 1.2327960316180278,
+    "monthly_wr": "44.20%",
+    "total_ret": "46760.60%",
+    "prof_months": "61/138",
+    "years": 11.463381245722108
+  },
+  "EMA-20 ETH (Long, Vol+DD filter)": {
+    "name": "EMA-20 ETH (Long, Vol+DD filter)",
+    "cagr": "37.83%",
+    "max_dd": "-53.86%",
+    "sharpe": 0.7384757949282672,
+    "monthly_wr": "35.58%",
+    "total_ret": "1483.11%",
+    "prof_months": "37/104",
+    "years": 8.607802874743326
+  },
+  "EMA-20 SOL (Long, Vol+DD filter)": {
+    "name": "EMA-20 SOL (Long, Vol+DD filter)",
+    "cagr": "103.50%",
+    "max_dd": "-52.02%",
+    "sharpe": 1.160684997211092,
+    "monthly_wr": "41.33%",
+    "total_ret": "8031.13%",
+    "prof_months": "31/75",
+    "years": 6.190280629705681
+  },
+  "EMA SPY SHORT (below EMA20+SMA200)": {
+    "name": "EMA SPY SHORT (below EMA20+SMA200)",
+    "cagr": "13.69%",
+    "max_dd": "-15.96%",
+    "sharpe": 1.2147161057356761,
+    "monthly_wr": "22.46%",
+    "total_ret": "334.78%",
+    "prof_months": "31/138",
+    "years": 11.457905544147843
+  },
+  "COMBINED PORTFOLIO (Sharpe-Weighted)": {
+    "name": "COMBINED PORTFOLIO (Sharpe-Weighted)",
+    "cagr": "9.80%",
+    "max_dd": "-23.40%",
+    "sharpe": 0.7470792340003214,
+    "monthly_wr": "47.10%",
+    "total_ret": "192.17%",
+    "prof_months": "65/138",
+    "years": 11.463381245722108
+  },
+  "COMBINED PORTFOLIO (Equal-Weight)": {
+    "name": "COMBINED PORTFOLIO (Equal-Weight)",
+    "cagr": "9.40%",
+    "max_dd": "-19.18%",
+    "sharpe": 0.7885371394719927,
+    "monthly_wr": "46.38%",
+    "total_ret": "180.11%",
+    "prof_months": "64/138",
+    "years": 11.463381245722108
+  },
+  "Benchmark: SPY Buy & Hold": {
+    "name": "Benchmark: SPY Buy & Hold",
+    "cagr": "13.82%",
+    "max_dd": "-33.72%",
+    "sharpe": 0.8226391863223593,
+    "monthly_wr": "71.01%",
+    "total_ret": "340.07%",
+    "prof_months": "98/138",
+    "years": 11.449691991786448
+  },
+  "Benchmark: BTC Buy & Hold": {
+    "name": "Benchmark: BTC Buy & Hold",
+    "cagr": "58.92%",
+    "max_dd": "-83.40%",
+    "sharpe": 0.8563212815556751,
+    "monthly_wr": "55.80%",
+    "total_ret": "20119.90%",
+    "prof_months": "77/138",
+    "years": 11.460643394934976
+  }
+}

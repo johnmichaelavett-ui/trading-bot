@@ -1,0 +1,75 @@
+// Opening Range Breakout Strategy for TradingView
+// Sends webhook alerts to trading bot
+//@version=6
+strategy("ORB - Opening Range Breakout", overlay=true, initial_capital=100000,
+  default_qty_type=strategy.percent_of_equity, default_qty_value=3,
+  commission_type=strategy.commission.percent, commission_value=0.0)
+
+// === INPUTS ===
+orMinutes = input.int(15, "Opening Range Minutes", minval=5, maxval=60)
+orSizeMin = input.float(0.3, "Min OR Size (%)", step=0.1) / 100
+orSizeMax = input.float(1.5, "Max OR Size (%)", step=0.1) / 100
+rrRatio = input.float(2.0, "Risk/Reward Ratio", step=0.5)
+maxTradesPerDay = input.int(2, "Max Trades Per Day")
+exitBeforeClose = input.bool(true, "Exit Before Market Close")
+exitMinsBefore = input.int(15, "Minutes Before Close to Exit")
+
+// === OPENING RANGE CALCULATION ===
+var float orHigh = na
+var float orLow = na
+var bool orCalculated = false
+var int dailyTrades = 0
+var bool tradedToday = false
+
+isNewDay = ta.change(time("D")) != 0
+marketOpen = timestamp("America/New_York", year, month, dayofmonth, 9, 30)
+orEnd = marketOpen + orMinutes * 60 * 1000
+
+if isNewDay
+    orHigh := na
+    orLow := na
+    orCalculated := false
+    dailyTrades := 0
+    tradedToday := false
+
+// Build OR during first N minutes
+isORPeriod = time >= marketOpen and time < orEnd
+if isORPeriod
+    orHigh := na(orHigh) ? high : math.max(orHigh, high)
+    orLow := na(orLow) ? low : math.min(orLow, low)
+
+// Mark OR as complete
+if time >= orEnd and not orCalculated
+    orCalculated := true
+
+// === FILTERS ===
+orSize = orCalculated ? (orHigh - orLow) / orLow : na
+validOR = orCalculated and orSize >= orSizeMin and orSize <= orSizeMax
+
+// === SIGNALS ===
+breakoutLong = validOR and close > orHigh and dailyTrades < maxTradesPerDay and not tradedToday
+isMarketHours = time >= marketOpen and time < timestamp("America/New_York", year, month, dayofmonth, 16, 0)
+
+// === ENTRIES ===
+if breakoutLong and isMarketHours
+    stopLoss = orLow
+    riskPerShare = close - stopLoss
+    takeProfit = close + (riskPerShare * rrRatio)
+    
+    strategy.entry("ORB Long", strategy.long,
+      alert_message='{"ticker":"' + syminfo.ticker + '","action":"buy","strategy":"ORB","price":"' + str.tostring(close) + '"}')
+    strategy.exit("ORB Exit", "ORB Long", stop=stopLoss, limit=takeProfit,
+      alert_message='{"ticker":"' + syminfo.ticker + '","action":"sell","strategy":"ORB","price":"' + str.tostring(close) + '"}')
+    dailyTrades += 1
+    tradedToday := true
+
+// === EXIT BEFORE CLOSE ===
+if exitBeforeClose
+    closeTime = timestamp("America/New_York", year, month, dayofmonth, 16, 0) - exitMinsBefore * 60 * 1000
+    if time >= closeTime and strategy.position_size > 0
+        strategy.close_all(alert_message='{"ticker":"' + syminfo.ticker + '","action":"sell","strategy":"ORB","reason":"EOD"}')
+
+// === PLOTTING ===
+plot(orCalculated ? orHigh : na, "OR High", color=color.green, style=plot.style_linebr, linewidth=2)
+plot(orCalculated ? orLow : na, "OR Low", color=color.red, style=plot.style_linebr, linewidth=2)
+bgcolor(isORPeriod ? color.new(color.blue, 90) : na)

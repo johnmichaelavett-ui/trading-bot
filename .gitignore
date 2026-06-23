@@ -1,0 +1,38 @@
+# --- Secrets (NEVER commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Vendored third-party frameworks (1.4 GB; each ships its own .git) ---
+lib/
+
+# --- Runtime logs & state ---
+logs/
+*.log
+
+# --- Data / model artifacts ---
+*.pkl
+*.h5
+*.parquet
+*.sqlite
+*.db
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

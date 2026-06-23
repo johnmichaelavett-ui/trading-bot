@@ -1,0 +1,6 @@
+alpaca-py
+fastapi
+uvicorn
+python-dotenv
+aiohttp
+websockets
